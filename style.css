@@ -1,0 +1,108 @@
+/* Change these colors and the whole page follows. The second one of each pair is for dark mode. */
+:root {
+  color-scheme: light dark;
+  --shelf: light-dark(#d8d0ee, #1d1533);
+  --ink: light-dark(#1d1533, #f1ecff);
+  --label: light-dark(#fffdf7, #efe9fb);
+  --label-ink: #1d1533;
+}
+
+@font-face {
+  font-family: Anybody;
+  src: url(fonts/anybody.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--shelf);
+  color: var(--ink);
+  font: 1.125rem/1.5 Anybody, system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 2rem, 34rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-top: clamp(3rem, 12svh, 8rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 13vw, 4.5rem);
+  font-stretch: 60%;
+  font-weight: 850;
+  line-height: 0.95;
+}
+
+p {
+  max-width: 24em;
+  margin: 1rem 0 3rem;
+}
+
+/* The pile stands on the bottom of the screen. */
+ul {
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Nobody piles tapes perfectly straight. */
+li:nth-child(3n + 1) {
+  margin-inline: 0 1.25rem;
+}
+
+li:nth-child(3n + 2) {
+  margin-inline: 1rem 0.25rem;
+}
+
+li:nth-child(3n) {
+  margin-inline: 0.375rem 0.875rem;
+}
+
+a {
+  display: block;
+  padding: 1.15rem 2.25rem 1.3rem 1.35rem;
+  border-radius: 5px;
+  /* The paper label, on the tape's color. */
+  background: linear-gradient(var(--label) 0 0) 0.6rem 0.5rem / calc(100% - 2.1rem) calc(100% - 1.15rem) no-repeat, var(--tape);
+  box-shadow: inset 0 -3px rgb(0 0 0 / 0.22);
+  color: var(--label-ink);
+  font-size: clamp(1.0625rem, 4.8vw, 1.375rem);
+  font-stretch: calc(var(--width) * 1%);
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  position: relative;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* A tape slides out of the pile when you reach for it. */
+@media (prefers-reduced-motion: no-preference) {
+  a {
+    transition: translate 0.18s ease-out;
+  }
+
+  a:hover,
+  a:focus-visible {
+    translate: 0.75rem 0;
+  }
+}
